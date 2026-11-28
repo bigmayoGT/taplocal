@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bendito Café</title>
+<meta name="description" content="Bendito Café · Café, matcha y frappes desde un tráiler rosa en Phoenix. 3827 N 59th Ave, Phoenix, AZ. Buen café, mejores días.">
+<meta name="theme-color" content="#FFF4F2">
+<meta property="og:title" content="Bendito Café · Café, Matcha y Frappes">
+<meta property="og:description" content="Buen café, mejores días ♡ 3827 N 59th Ave, Phoenix, AZ.">
+<meta property="og:image" content="img/og.webp">
+<link rel="icon" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Caveat:wght@600&family=Nunito:wght@500;700;800;900&display=swap">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CafeOrCoffeeShop","name":"Bendito Café","servesCuisine":["Café","Matcha","Frappes"],"address":{"@type":"PostalAddress","streetAddress":"3827 N 59th Ave","addressLocality":"Phoenix","addressRegion":"AZ","postalCode":"85031","addressCountry":"US"},"geo":{"@type":"GeoCoordinates","latitude":33.4924544,"longitude":-112.1860875},"sameAs":["https://www.instagram.com/benditocafeusa/"]}</script>
+<style>
+:root{
+  --bg:#FFF4F2; --bg2:#FDE7EA; --card:#FFFFFF; --blush:#F8D3DB; --rose:#E0457B; --rose2:#B8235A;
+  --cocoa:#3B2419; --cocoa2:#2A1810; --matcha:#5B8A2E; --muted:#8C6E68; --line:rgba(59,36,25,.12);
+  --serif:"DM Serif Display",Georgia,serif; --hand:"Caveat",cursive; --body:"Nunito",system-ui,sans-serif;
+  --glow:#E0457B;
+}
+*{box-sizing:border-box}
+html{overflow-x:clip;-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:var(--bg);color:var(--cocoa);font:500 16px/1.55 var(--body);overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;line-height:1.02}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{max-width:560px;margin:0 auto;padding:0 20px}
+.eyebrow{font:900 11px/1 var(--body);letter-spacing:.26em;text-transform:uppercase;color:var(--rose);margin:0 0 12px;display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:22px;height:2px;background:currentColor;border-radius:2px}
+.lead{color:var(--muted);margin:12px 0 0}
+.hand{font:600 26px/1.1 var(--hand);color:var(--rose)}
+.word{font-family:var(--serif);letter-spacing:-.01em}
+
+/* intro */
+#intro{position:fixed;inset:0;z-index:100;display:grid;place-items:center;text-align:center;padding:24px;background:radial-gradient(80% 60% at 50% 42%,#FFE3EA 0%,#FFF4F2 70%);transition:opacity .7s ease,transform .8s cubic-bezier(.7,0,.2,1);cursor:pointer}
+#intro.out{opacity:0;transform:scale(1.04);pointer-events:none}
+.icup{width:170px;height:150px;margin:0 auto}
+.icup path,.icup ellipse{fill:none;stroke:var(--rose);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:420;stroke-dashoffset:420;animation:draw 1.6s .2s ease forwards}
+.icup .st{stroke-width:2.6;animation:draw 1.2s 1s ease forwards,rise 2.4s 2.2s ease-in-out infinite}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes rise{50%{transform:translateY(-6px);opacity:.6}}
+#intro h2{font-size:clamp(46px,14vw,62px);color:var(--rose);opacity:0;animation:fade .8s 1.1s forwards}
+#intro .hand{display:block;margin-top:8px;opacity:0;animation:fade .8s 1.5s forwards}
+#intro p{font:900 11px/1 var(--body);letter-spacing:.3em;color:var(--muted);margin:26px 0 0;opacity:0;animation:fade .6s 2s forwards,blink 1.6s 2.6s ease-in-out infinite}
+@keyframes fade{to{opacity:1}}
+@keyframes blink{50%{opacity:.35}}
+
+/* header */
+.top{position:sticky;top:0;z-index:40;background:rgba(255,244,242,.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top .row{display:flex;align-items:center;justify-content:space-between;gap:12px;height:62px}
+.brand{display:flex;align-items:center;gap:8px;color:var(--rose)}
+.brand svg{width:34px;height:30px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.brand b{font:400 25px/1 var(--serif);font-weight:400}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:var(--cocoa);color:#FFF4F2;font:900 13px/1 var(--body)}
+.nav{display:flex;justify-content:space-between;gap:6px;padding:0 0 10px;font:900 11px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.nav a{padding:6px 2px;border-bottom:2px solid transparent}
+.nav a:hover,.nav a:focus-visible{color:var(--cocoa);border-color:var(--rose)}
+
+/* hero */
+.hero{position:relative;padding:14px 0 34px;overflow:hidden;background:radial-gradient(90% 55% at 50% 30%,color-mix(in srgb,var(--glow) 26%,transparent) 0%,transparent 70%);transition:background .6s}
+.ghost{position:absolute;left:50%;top:6px;transform:translateX(-50%);white-space:nowrap;font:400 clamp(86px,26vw,150px)/1 var(--serif);color:transparent;-webkit-text-stroke:1.4px rgba(224,69,123,.28);pointer-events:none;transition:opacity .35s}
+.stage{position:relative;height:390px;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
+.slide{position:absolute;left:50%;top:40px;width:236px;height:326px;margin-left:-118px;transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .5s,filter .5s;will-change:transform}
+.slide .arch{width:100%;height:100%;border-radius:999px 999px 34px 34px;overflow:hidden;background:#fff;box-shadow:0 28px 50px rgba(120,40,60,.22),0 0 0 4px #fff,0 0 60px color-mix(in srgb,var(--c) 45%,transparent)}
+.slide img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.slide .tag{position:absolute;right:-14px;top:46px;padding:10px 12px;border-radius:999px;background:var(--c);color:#fff;font:900 11px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;box-shadow:0 8px 20px rgba(80,20,40,.25);transform:rotate(8deg)}
+.ctrl{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:4px}
+.rb{width:46px;height:46px;border-radius:50%;border:1.5px solid rgba(59,36,25,.25);background:#fff;display:grid;place-items:center;transition:background .2s,color .2s}
+.rb:hover,.rb:focus-visible{background:var(--cocoa);color:#fff}
+.count{font:400 20px/1 var(--serif);min-width:84px;text-align:center}
+.drag{display:block;text-align:center;font:900 10px/1 var(--body);letter-spacing:.26em;color:var(--muted);margin-top:14px}
+.info{margin-top:26px}
+.info h1{font-size:clamp(42px,12vw,56px);color:var(--cocoa)}
+.info p.desc{color:var(--muted);margin:10px 0 0;min-height:4.6em}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:0 22px;border-radius:999px;font:900 15px/1 var(--body);border:0;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn-dark{background:var(--cocoa);color:#FFF4F2}
+.btn-rose{background:linear-gradient(180deg,#EC5D8F,#D23A70);color:#fff;box-shadow:0 12px 28px rgba(224,69,123,.32)}
+.btn-ghost{background:#fff;color:var(--cocoa);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn-blue{background:#33CCFF;color:#062430}
+.status{display:inline-flex;align-items:center;gap:9px;padding:9px 14px;border-radius:999px;background:#fff;border:1px solid var(--line);font:800 13px/1 var(--body);margin-top:18px}
+.status i{width:9px;height:9px;border-radius:50%;background:#C9B4AE}
+.status.open i{background:#3DBE6B;animation:ping 1.8s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(61,190,107,.5)}70%{box-shadow:0 0 0 10px rgba(61,190,107,0)}}
+.list{margin:26px 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.list button{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:baseline;gap:18px;padding:14px 0;border-bottom:1px solid var(--line);cursor:pointer;color:var(--muted)}
+.list i{font:900 10px/1.2 var(--body);font-style:normal;letter-spacing:.1em;width:16px}
+.list b{font:400 22px/1 var(--serif)}
+.list span{margin-left:auto;font:800 12px/1 var(--body)}
+.list button[aria-current=true]{color:var(--cocoa)}
+.list button[aria-current=true] b{color:var(--rose)}
+
+/* marquee */
+.marqwrap{overflow:hidden;padding:18px 0}
+.marq{background:var(--rose);color:#fff;transform:rotate(-2deg);margin:0 -12px;box-shadow:0 10px 24px rgba(224,69,123,.25)}
+.marq div{display:flex;width:max-content;animation:marq 24s linear infinite}
+.marq span{font:400 22px/1 var(--serif);padding:14px 18px;white-space:nowrap}
+.marq span::after{content:"♡";margin-left:36px;font-family:var(--body)}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* sections */
+.sec{padding:76px 0}
+.sec h2{font-size:clamp(38px,11vw,52px)}
+.sec h2 em{font-style:normal;color:var(--rose)}
+
+/* menu */
+.tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:26px -20px 0;padding:0 20px 4px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;min-height:42px;padding:0 16px;border-radius:999px;border:0;background:#fff;box-shadow:inset 0 0 0 1px var(--line);font:800 14px/1 var(--body);color:var(--cocoa)}
+.tab[aria-selected=true]{background:var(--cocoa);color:#FFF4F2;box-shadow:none}
+.board{margin-top:16px;background:#fff;border-radius:30px;overflow:hidden;box-shadow:0 24px 50px rgba(120,40,60,.12)}
+.board .ph{position:relative;height:280px;overflow:hidden;background:var(--bg2)}
+.board .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;transition:opacity .3s,transform .6s}
+.board .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,#fff)}
+.board .bd{padding:0 22px 24px;margin-top:-30px;position:relative;z-index:1}
+.board h3{font-size:36px}
+.board h3 small{display:block;font:600 24px/1.1 var(--hand);color:var(--rose);margin-top:2px}
+.items{list-style:none;margin:16px 0 0;padding:0}
+.items li{display:flex;align-items:baseline;gap:10px;padding:12px 0;border-bottom:1px dashed rgba(59,36,25,.18)}
+.items li:last-child{border-bottom:0}
+.items b{font:800 16px/1.3 var(--body)}
+.items small{display:block;color:var(--muted);font-size:13px;font-weight:600}
+.items li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--rose);flex:none;transform:translateY(-2px)}
+.mnote{margin:14px 0 0;font-size:13px;color:var(--muted);text-align:center}
+.menufull{all:unset;display:block;margin:26px auto 0;max-width:320px;cursor:zoom-in;border-radius:20px;overflow:hidden;transform:rotate(-2deg);box-shadow:0 24px 50px rgba(120,40,60,.2),0 0 0 4px #fff}
+.menufull+p{text-align:center;font-size:12px;color:var(--muted);margin:14px 0 0}
+
+/* moments (dark) */
+.dark{background:var(--cocoa);color:#FFF4F2}
+.dark .eyebrow{color:#F7A8C2}
+.dark .lead{color:#D9C2BA}
+.dark h2 em{color:#F7A8C2}
+.frame{position:relative;margin-top:28px;border-radius:30px;overflow:hidden;aspect-ratio:1/1;box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.frame img{width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 6s ease}
+.frame.in img{transform:scale(1)}
+.frame .vert{position:absolute;left:12px;bottom:16px;writing-mode:vertical-rl;transform:rotate(180deg);font:400 48px/1 var(--serif);color:#fff;text-shadow:0 4px 18px rgba(0,0,0,.45)}
+.frame .q{position:absolute;right:14px;left:76px;bottom:16px;background:rgba(42,24,16,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:18px;padding:12px 14px;font:600 24px/1.1 var(--hand);color:#FFF4F2}
+.rev{display:grid;gap:12px;margin-top:22px}
+.rc{background:rgba(255,244,242,.07);border:1px solid rgba(255,244,242,.14);border-radius:22px;padding:18px}
+.rc .st{color:#FFC94D;letter-spacing:2px;font-size:14px}
+.rc p{margin:8px 0 6px;font:400 20px/1.3 var(--serif)}
+.rc small{color:#D9C2BA;font-size:12px;font-weight:800;letter-spacing:.08em}
+.score{display:flex;align-items:center;gap:16px;margin-top:26px}
+.score b{font:400 64px/1 var(--serif);color:#F7A8C2}
+.score span{font-weight:800;color:#D9C2BA;font-size:14px}
+.score .st{color:#FFC94D;font-size:18px;letter-spacing:3px;display:block}
+
+/* visit */
+.map{position:relative;margin-top:26px;border-radius:26px;overflow:hidden;height:250px;background:#FBE3E8;border:1px solid var(--line)}
+.map svg.m{position:absolute;inset:0;width:100%;height:100%}
+.pin{position:absolute;left:42%;top:46%;width:64px;transform:translate(-50%,-100%);animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translate(-50%,-110%)}}
+.map .lbl{position:absolute;right:12px;bottom:12px;background:#fff;border-radius:14px;padding:10px 12px;font:800 13px/1.3 var(--body);box-shadow:0 10px 24px rgba(120,40,60,.15)}
+.map .lbl small{display:block;color:var(--muted);font-weight:700}
+.vbtns{display:flex;gap:10px;margin-top:14px}
+.vbtns .btn{flex:1;min-height:48px;font-size:14px}
+.hours{margin-top:22px;background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.hours .hh{padding:14px 18px 4px;font:600 22px/1 var(--hand);color:var(--rose)}
+.hrow{display:flex;justify-content:space-between;padding:12px 18px;border-bottom:1px solid var(--line);color:var(--muted);font-weight:700}
+.hrow:last-child{border-bottom:0}
+.hrow.on{color:var(--cocoa)}
+.hrow.on span:last-child{color:var(--rose);font-weight:900}
+.hrow.today{background:#FFF0F3}
+.hrow.today span:first-child::after{content:" · Hoy";color:var(--rose);font-weight:900}
+.perks{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.perk{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 8px;text-align:center;font:800 12px/1.3 var(--body)}
+.perk svg{width:26px;height:26px;margin:0 auto 6px;color:var(--rose)}
+
+/* social */
+.soc{display:grid;gap:12px;margin-top:24px}
+.soc a{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:22px;font-weight:800;transition:transform .2s}
+.soc a:active{transform:scale(.98)}
+.soc svg.i{width:28px;height:28px}
+.soc b{display:block;font:400 22px/1.1 var(--serif)}
+.soc span{font-size:12px;opacity:.9}
+.soc .ig{background:linear-gradient(110deg,#F58529,#DD2A7B 50%,#8134AF);color:#fff}
+.soc .rv2{background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+.soc .dm{background:var(--blush)}
+.soc .arr{margin-left:auto;opacity:.7}
+
+footer{padding:56px 0 130px;text-align:center;background:var(--bg2)}
+footer .w{font:400 clamp(48px,15vw,72px)/1 var(--serif);color:var(--rose)}
+footer .hand{display:block;margin-top:6px}
+footer p{color:var(--muted);font-size:13px;margin:16px 0 0}
+
+.bar{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:50;max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:6px;border-radius:22px;background:rgba(255,255,255,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);box-shadow:0 18px 40px rgba(120,40,60,.18)}
+.bar a{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 2px;border-radius:16px;font:800 11px/1 var(--body);color:var(--muted)}
+.bar a.p{background:var(--cocoa);color:#FFF4F2}
+
+dialog{border:0;padding:0;background:transparent;max-width:94vw;max-height:94vh}
+dialog::backdrop{background:rgba(42,24,16,.88)}
+dialog img{max-height:84vh;border-radius:18px}
+dialog .btn{margin:12px auto 0;display:flex}
+
+.rvl{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.rvl.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rvl{opacity:1;transform:none}#intro h2,#intro .hand,#intro p{opacity:1}.icup path,.icup ellipse{stroke-dashoffset:0}}
+@media (min-width:700px){.stage{height:430px}.slide{width:270px;height:370px;margin-left:-135px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="i-dm" viewBox="0 0 24 24"><path d="M21 3 3 10.5l7 2.5 2.5 7z"/><path d="m21 3-11 10"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></symbol>
+  <symbol id="i-cup" viewBox="0 0 24 24"><path d="M5 9h12v5a5 5 0 0 1-5 5H10a5 5 0 0 1-5-5z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M9 3c-1 1.2 1 2 0 3.5M13 3c-1 1.2 1 2 0 3.5"/></symbol>
+  <symbol id="i-l" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+  <symbol id="i-r" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="i-car" viewBox="0 0 24 24"><path d="M5 16V11l2-5h10l2 5v5"/><path d="M3 16h18v3H3z"/><circle cx="7.5" cy="13" r="1"/><circle cx="16.5" cy="13" r="1"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/><path d="M5 19 13 11"/></symbol>
+  <symbol id="i-milk" viewBox="0 0 24 24"><path d="M9 3h6v3l2 3v12H7V9l2-3z"/><path d="M7 13h10"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-8-4.6-8-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 8 2.8C20 15.4 12 20 12 20z"/></symbol>
+</svg>
+
+<div id="intro" role="button" tabindex="0" aria-label="Entrar">
+  <div>
+    <svg class="icup" viewBox="0 0 170 150" aria-hidden="true">
+      <path class="st" d="M70 52c-10-10 8-16-2-28M88 50c-10-10 8-16-2-28"/>
+      <path d="M38 64h88v18a40 40 0 0 1-40 40h-8a40 40 0 0 1-40-40z"/>
+      <path d="M126 72h8a14 14 0 0 1 0 28h-10"/>
+      <ellipse cx="82" cy="132" rx="62" ry="9"/>
+    </svg>
+    <h2 class="word">BenditoCafé</h2>
+    <span class="hand">Buen café, mejores días ♡</span>
+    <p>TOCA PARA ENTRAR</p>
+  </div>
+</div>
+
+<header class="top">
+  <div class="wrap">
+    <div class="row">
+      <a class="brand" href="#top" aria-label="Bendito Café, inicio"><svg viewBox="0 0 34 30" aria-hidden="true"><path d="M12 9c-2-2 2-3 0-6M17 9c-2-2 2-3 0-6"/><path d="M4 12h20v4a8 8 0 0 1-8 8h-4a8 8 0 0 1-8-8z"/><path d="M24 14h2a3 3 0 0 1 0 6h-2.5"/><path d="M2 27h26"/></svg><b>BenditoCafé</b></a>
+      <a class="pill" data-go="directions" href="https://www.google.com/maps/search/?api=1&amp;query=Bendito+Caf%C3%A9+3827+N+59th+Ave+Phoenix+AZ&amp;query_place_id=ChIJPwTT_yIVK4cRTD8xunErX74"><svg class="i" style="width:16px;height:16px"><use href="#i-pin"/></svg>Llegar</a>
+    </div>
+    <nav class="nav" aria-label="Secciones"><a href="#menu">Menú</a><a href="#momentos">Clientes</a><a href="#visita">Visítanos</a><a href="#redes">Redes</a></nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" id="hero" aria-label="Bebidas de Bendito Café">
+  <div class="ghost" id="ghost" aria-hidden="true">Latte</div>
+  <div class="stage" id="stage"></div>
+  <div class="wrap">
+    <div class="ctrl"><button class="rb" id="prev" aria-label="Anterior"><svg class="i"><use href="#i-l"/></svg></button><span class="count" id="count">01 — 05</span><button class="rb" id="next" aria-label="Siguiente"><svg class="i"><use href="#i-r"/></svg></button></div>
+    <span class="drag">ARRASTRA PARA GIRAR</span>
+    <div class="info">
+      <p class="eyebrow">Café · Matcha · Frappes</p>
+      <h1 id="hName">Latte frío</h1>
+      <p class="desc" id="hDesc"></p>
+      <div class="btns"><a class="btn btn-dark" href="#menu" id="hMenu"><svg class="i"><use href="#i-cup"/></svg>Ver menú</a><a class="btn btn-ghost" data-go="directions" href="https://www.google.com/maps/search/?api=1&amp;query=Bendito+Caf%C3%A9+3827+N+59th+Ave+Phoenix+AZ&amp;query_place_id=ChIJPwTT_yIVK4cRTD8xunErX74"><svg class="i"><use href="#i-pin"/></svg>Cómo llegar</a></div>
+      <div class="status" id="status"><i></i><span>Jueves a lunes · 2 – 8 PM</span></div>
+      <ul class="list" id="list"></ul>
+    </div>
+  </div>
+</section>
+
+<div class="marqwrap" aria-hidden="true"><div class="marq"><div><span>Latte frío</span><span>Matcha</span><span>Frappes</span><span>Fresas con crema</span><span>Cafecito caliente</span><span>Cold foam</span><span>Latte frío</span><span>Matcha</span><span>Frappes</span><span>Fresas con crema</span><span>Cafecito caliente</span><span>Cold foam</span></div></div></div>
+
+<section class="sec" id="menu" aria-labelledby="m-h">
+  <div class="wrap">
+    <p class="eyebrow rvl">El menú</p>
+    <h2 id="m-h" class="rvl">Café que <em>te acompaña</em></h2>
+    <p class="lead rvl">Hecho al momento en nuestro tráiler rosa. Toca una categoría para ver lo que hay.</p>
+    <div class="tabs rvl" role="tablist" aria-label="Categorías" id="tabs"></div>
+    <div class="board rvl" role="tabpanel" id="board">
+      <div class="ph"><img id="bImg" src="img/d-latte.webp" alt="" width="640" height="800"></div>
+      <div class="bd"><h3 id="bTitle">Latte frío<small>bien frío, bien rico</small></h3><ul class="items" id="bItems"></ul></div>
+    </div>
+    <p class="mnote rvl">Pregunta por leche alternativa y por los sabores de cold foam del día.</p>
+    <button class="menufull rvl" type="button" data-zoom="img/menu-big.webp" aria-label="Ver el menú completo en grande"><img src="img/menu.webp" alt="Menú de Bendito Café: cafecito caliente, frappes, latte frío, matcha y fresas con crema" width="640" height="960" loading="lazy"></button>
+    <p>Toca para ver el menú completo</p>
+  </div>
+</section>
+
+<section class="sec dark" id="momentos" aria-labelledby="c-h">
+  <div class="wrap">
+    <p class="eyebrow rvl">Clientes</p>
+    <h2 id="c-h" class="rvl">Momentos <em>benditos</em></h2>
+    <p class="lead rvl">Un tráiler rosa, mesitas al aire libre y una sonrisa en cada pedido.</p>
+    <div class="frame rvl"><img src="img/trailer.webp" alt="Latte de Bendito Café frente al tráiler rosa" width="720" height="720" loading="lazy"><span class="vert">Bendito</span><p class="q">Buen café, mejores días ♡</p></div>
+    <div class="score rvl"><b>5.0</b><div><span class="st">★★★★★</span><span>en Google · 13 reseñas</span></div></div>
+    <div class="rev">
+      <div class="rc rvl"><div class="st">★★★★★</div><p>“Such great customer service 🩷 will definitely come back! And it’s so cute.”</p><small>RESEÑA DE GOOGLE</small></div>
+      <div class="rc rvl"><div class="st">★★★★★</div><p>“The lady is always so sweet when taking the order.”</p><small>RESEÑA DE GOOGLE</small></div>
+      <div class="rc rvl"><div class="st">★★★★★</div><p>“The coffee was strong, which was a plus for me. Vanilla with pistachio cold foam, also tasty!”</p><small>RESEÑA DE GOOGLE</small></div>
+    </div>
+    <div class="btns rvl" style="margin-top:22px"><a class="btn btn-rose" data-go="review" href="https://search.google.com/local/writereview?placeid=ChIJPwTT_yIVK4cRTD8xunErX74"><svg class="i"><use href="#i-star"/></svg>Deja tu reseña</a></div>
+  </div>
+</section>
+
+<section class="sec" id="visita" aria-labelledby="v-h">
+  <div class="wrap">
+    <p class="eyebrow rvl">Visítanos</p>
+    <h2 id="v-h" class="rvl">Búscanos en el <em>tráiler rosa</em></h2>
+    <p class="lead rvl">3827 N 59th Ave, Phoenix, AZ 85031. Pide en la ventanita y quédate en las mesitas.</p>
+    <div class="map rvl" aria-hidden="true">
+      <svg class="m" viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice">
+        <defs><pattern id="g" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0v24" fill="none" stroke="rgba(224,69,123,.07)"/></pattern></defs>
+        <rect width="400" height="250" fill="url(#g)"/>
+        <g fill="#F7D3DC"><rect x="10" y="10" width="120" height="96" rx="12"/><rect x="200" y="10" width="190" height="96" rx="12"/><rect x="10" y="150" width="120" height="90" rx="12"/><rect x="200" y="150" width="190" height="90" rx="12"/></g>
+        <path d="M165 0v250" stroke="#fff" stroke-width="40"/><path d="M0 128h400" stroke="#fff" stroke-width="24"/>
+        <path d="M165 0v250" stroke="#F0B3C4" stroke-width="2" stroke-dasharray="12 10"/>
+        <text x="176" y="236" font-family="Nunito" font-weight="900" font-size="10" letter-spacing="2" fill="#B8235A" transform="rotate(-90 176 236)">N 59TH AVE</text>
+        <g fill="#9BC77A" opacity=".55"><circle cx="40" cy="190" r="12"/><circle cx="66" cy="208" r="8"/><circle cx="350" cy="40" r="11"/><circle cx="240" cy="200" r="9"/></g>
+      </svg>
+      <svg class="pin" viewBox="0 0 64 74"><path d="M32 72S5 46 5 28a27 27 0 0 1 54 0c0 18-27 44-27 44z" fill="#E0457B" stroke="#fff" stroke-width="3"/><rect x="17" y="20" width="30" height="16" rx="5" fill="#FFD6E0"/><rect x="22" y="23" width="10" height="7" rx="1.5" fill="#fff"/><circle cx="23" cy="38" r="3.5" fill="#fff"/><circle cx="41" cy="38" r="3.5" fill="#fff"/></svg>
+      <div class="lbl">Bendito Café<small>3827 N 59th Ave · Phoenix</small></div>
+    </div>
+    <div class="vbtns rvl">
+      <a class="btn btn-dark" data-go="directions" href="https://www.google.com/maps/search/?api=1&amp;query=Bendito+Caf%C3%A9+3827+N+59th+Ave+Phoenix+AZ&amp;query_place_id=ChIJPwTT_yIVK4cRTD8xunErX74"><svg class="i"><use href="#i-pin"/></svg>Google Maps</a>
+      <a class="btn btn-blue" data-go="waze" href="https://waze.com/ul?ll=33.4924544,-112.1860875&amp;navigate=yes"><svg class="i"><use href="#i-car"/></svg>Waze</a>
+    </div>
+    <div class="hours rvl">
+      <div class="hh">Horario temporal</div>
+      <div class="hrow on" data-d="4"><span>Jueves</span><span>2 – 8 PM</span></div>
+      <div class="hrow on" data-d="5"><span>Viernes</span><span>2 – 8 PM</span></div>
+      <div class="hrow on" data-d="6"><span>Sábado</span><span>2 – 8 PM</span></div>
+      <div class="hrow on" data-d="0"><span>Domingo</span><span>2 – 8 PM</span></div>
+      <div class="hrow on" data-d="1"><span>Lunes</span><span>2 – 8 PM</span></div>
+      <div class="hrow" data-d="2"><span>Martes</span><span>Cerrado</span></div>
+      <div class="hrow" data-d="3"><span>Miércoles</span><span>Cerrado</span></div>
+    </div>
+    <div class="perks rvl">
+      <div class="perk"><svg class="i"><use href="#i-milk"/></svg>Leche alternativa</div>
+      <div class="perk"><svg class="i"><use href="#i-leaf"/></svg>Matcha con cold foam</div>
+      <div class="perk"><svg class="i"><use href="#i-heart"/></svg>Mesitas afuera</div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="redes" aria-labelledby="s-h" style="padding-top:10px">
+  <div class="wrap">
+    <p class="eyebrow rvl">Síguenos</p>
+    <h2 id="s-h" class="rvl">Lo nuevo sale <em>primero aquí</em></h2>
+    <p class="lead rvl">Horarios, bebidas nuevas y momentos con clientes en Instagram.</p>
+    <div class="soc">
+      <a class="ig rvl" data-go="instagram" href="https://www.instagram.com/benditocafeusa/"><svg class="i"><use href="#i-ig"/></svg><div><b>@benditocafeusa</b><span>Instagram</span></div><svg class="i arr"><use href="#i-r"/></svg></a>
+      <a class="dm rvl" data-go="message" href="https://ig.me/m/benditocafeusa"><svg class="i"><use href="#i-dm"/></svg><div><b>Mándanos mensaje</b><span>Preguntas y pedidos especiales</span></div><svg class="i arr"><use href="#i-r"/></svg></a>
+      <a class="rv2 rvl" data-go="review" href="https://search.google.com/local/writereview?placeid=ChIJPwTT_yIVK4cRTD8xunErX74"><svg class="i" style="color:#E0457B"><use href="#i-star"/></svg><div><b>Reseña en Google</b><span>Nos ayuda muchísimo ♡</span></div><svg class="i arr"><use href="#i-r"/></svg></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="w">BenditoCafé</div>
+    <span class="hand">Buen café, mejores días ♡</span>
+    <p>Café · Matcha · Frappes · 3827 N 59th Ave, Phoenix, AZ 85031</p>
+  </div>
+</footer>
+
+<nav class="bar" aria-label="Acciones">
+  <a class="p" data-go="directions" href="https://www.google.com/maps/search/?api=1&amp;query=Bendito+Caf%C3%A9+3827+N+59th+Ave+Phoenix+AZ&amp;query_place_id=ChIJPwTT_yIVK4cRTD8xunErX74"><svg class="i"><use href="#i-pin"/></svg>Llegar</a>
+  <a href="#menu"><svg class="i"><use href="#i-cup"/></svg>Menú</a>
+  <a data-go="review" href="https://search.google.com/local/writereview?placeid=ChIJPwTT_yIVK4cRTD8xunErX74"><svg class="i"><use href="#i-star"/></svg>Reseña</a>
+  <a data-go="instagram" href="https://www.instagram.com/benditocafeusa/"><svg class="i"><use href="#i-ig"/></svg>Instagram</a>
+</nav>
+
+<dialog id="zoom"><img id="zoomImg" alt=""><form method="dialog"><button class="btn btn-dark">Cerrar</button></form></dialog>
+
+<script>
+(() => {
+  const LIVE = true;
+  const $ = id => document.getElementById(id);
+  if (LIVE) document.querySelectorAll("a[data-go]").forEach(a => a.href = "go/" + a.dataset.go + "/" + location.search);
+
+  const intro = $("intro");
+  let seen = false; try { seen = sessionStorage.getItem("bendito-intro") === "1"; } catch (e) {}
+  const enter = () => { intro.classList.add("out"); try { sessionStorage.setItem("bendito-intro", "1"); } catch (e) {} setTimeout(() => intro.remove(), 900); };
+  if (seen) intro.remove(); else { intro.addEventListener("click", enter); intro.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") enter(); }); setTimeout(enter, 3400); }
+
+  // Drinks: hero carousel + menu boards share one list
+  const D = [
+    { id: "latte", n: "Latte frío", g: "Latte", tag: "Frío", c: "#C98A5E", img: "img/d-hero.webp", bimg: "img/d-latte.webp", sub: "bien frío, bien rico",
+      d: "Espresso con leche sobre hielo, en siete sabores. Pídelo con cold foam encima.",
+      items: [["Caramel macchiato"], ["Vainilla"], ["Mocha"], ["White mocha"], ["Pistachio latte"], ["Chai"], ["Brown sugar shaken"], ["Espresso"]] },
+    { id: "matcha", n: "Matcha", g: "Matcha", tag: "Cold foam", c: "#6E9B3A", img: "img/d-matcha.webp", sub: "con cold foam",
+      d: "Matcha con cold foam de sabor encima: coco, pistache, fresa, mango o berries.",
+      items: [["Bendito matcha coco", "Cold foam de coco"], ["Matcha cloud", "Agua de coco y cold foam de matcha"], ["Pistachio matcha", "Cold foam de pistache"], ["Strawberry matcha", "Cold foam de fresa"], ["Mango matcha", "Cold foam de mango"], ["Berries matcha", "Cold foam de berries"]] },
+    { id: "frappe", n: "Frappes", g: "Frappé", tag: "Frappé", c: "#B07A4F", img: "img/d-frappe.webp", sub: "con crema y topping",
+      d: "Frappés con crema batida: mango, fresa, taro, Oreo, caramelo, mocha y mazapán.",
+      items: [["Mango"], ["Fresa"], ["Taro"], ["Oreo"], ["Caramelo"], ["Mocha"], ["Mazapán"]] },
+    { id: "fresas", n: "Fresas con crema", g: "Fresas", tag: "Fresas", c: "#E0457B", img: "img/d-fresas.webp", sub: "el postre de la casa",
+      d: "Fresas frescas con crema, servidas bien frías en vaso Bendito.",
+      items: [["Fresas con crema", "Fresas frescas y crema"]] },
+    { id: "caliente", n: "Cafecito caliente", g: "Caliente", tag: "Caliente", c: "#A0674A", img: "img/d-caliente.webp", sub: "para las tardes",
+      d: "Americano, capuchino y chocolate abuelita, calientitos.",
+      items: [["Americano"], ["Capuchino"], ["Chocolate abuelita"]] }
+  ];
+  const stage = $("stage"), list = $("list");
+  D.forEach((x, i) => {
+    stage.insertAdjacentHTML("beforeend", `<div class="slide" style="--c:${x.c}"><div class="arch"><img src="${x.img}" alt="${x.n} de Bendito Café" width="640" height="800" ${i ? 'loading="lazy"' : ""}></div><span class="tag">${x.tag}</span></div>`);
+    list.insertAdjacentHTML("beforeend", `<li><button data-i="${i}"><i>0${i + 1}</i><b>${x.n}</b><span>${x.items.length > 1 ? x.items.length + " opciones" : "Clásico"}</span></button></li>`);
+  });
+  const slides = [...stage.children], N = D.length; let cur = 0;
+  const show = i => {
+    cur = (i + N) % N;
+    slides.forEach((s, k) => {
+      let o = k - cur; if (o > N / 2) o -= N; if (o < -N / 2) o += N;
+      const a = Math.abs(o);
+      s.style.transform = `translateX(${o * 66}%) scale(${a ? .72 : 1}) rotate(${o * 6}deg)`;
+      s.style.opacity = a > 1 ? 0 : a ? .6 : 1; s.style.filter = a ? "blur(1.5px)" : "none"; s.style.zIndex = 10 - a;
+    });
+    const x = D[cur];
+    $("hName").textContent = x.n; $("hDesc").textContent = x.d; $("count").textContent = `0${cur + 1} — 0${N}`;
+    const g = $("ghost"); g.style.opacity = 0; setTimeout(() => { g.textContent = x.g; g.style.opacity = 1; }, 180);
+    document.documentElement.style.setProperty("--glow", x.c);
+    list.querySelectorAll("button").forEach((b, k) => b.setAttribute("aria-current", k === cur));
+  };
+  $("prev").onclick = () => show(cur - 1); $("next").onclick = () => show(cur + 1);
+  list.querySelectorAll("button").forEach(b => b.onclick = () => { show(+b.dataset.i); $("hero").scrollIntoView({ behavior: "smooth" }); });
+  let sx = null, moved = false;
+  slides.forEach((s, k) => s.addEventListener("click", () => { if (!moved && k !== cur) show(k); }));
+  stage.addEventListener("pointerdown", e => { sx = e.clientX; moved = false; });
+  stage.addEventListener("pointermove", e => { if (sx !== null && Math.abs(e.clientX - sx) > 8) moved = true; });
+  stage.addEventListener("pointerup", e => { if (sx === null) return; const dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1)); });
+  stage.addEventListener("pointercancel", () => sx = null);
+  const auto = setInterval(() => show(cur + 1), 4500);
+  ["pointerdown", "keydown"].forEach(ev => document.addEventListener(ev, () => clearInterval(auto), { once: true }));
+  show(0);
+
+  // Menu boards
+  const tabs = $("tabs");
+  const pick = i => {
+    const x = D[i];
+    tabs.querySelectorAll(".tab").forEach((t, k) => t.setAttribute("aria-selected", k === i));
+    const im = $("bImg"); im.style.opacity = 0;
+    setTimeout(() => { im.src = x.bimg || x.img; im.alt = x.n + " de Bendito Café"; im.style.opacity = 1; }, 200);
+    $("bTitle").innerHTML = `${x.n}<small>${x.sub}</small>`;
+    $("bItems").innerHTML = x.items.map(([a, b]) => `<li><div><b>${a}</b>${b ? `<small>${b}</small>` : ""}</div></li>`).join("");
+  };
+  D.forEach((x, i) => tabs.insertAdjacentHTML("beforeend", `<button class="tab" role="tab" aria-selected="false">${x.n}</button>`));
+  tabs.querySelectorAll(".tab").forEach((t, i) => t.onclick = () => pick(i));
+  $("hMenu").addEventListener("click", () => pick(cur));
+  pick(0);
+
+  // Open-now badge (Phoenix time). Temporary hours: Thu–Mon 2–8 PM
+  const OPEN = { 4: [840, 1200], 5: [840, 1200], 6: [840, 1200], 0: [840, 1200], 1: [840, 1200] };
+  const DAYS = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
+  const now = () => { const d = new Date(new Date().toLocaleString("en-US", { timeZone: "America/Phoenix" })); return { d: d.getDay(), m: d.getHours() * 60 + d.getMinutes() }; };
+  const statusAt = (d, m) => {
+    const t = OPEN[d];
+    if (t && m >= t[0] && m < t[1]) return { open: true, text: "Abierto ahorita · cierra 8 PM" };
+    if (t && m < t[0]) return { open: false, text: "Cerrado · abre hoy a las 2 PM" };
+    for (let i = 1; i <= 7; i++) { const nd = (d + i) % 7; if (OPEN[nd]) return { open: false, text: "Cerrado · abre " + (i === 1 ? "mañana" : "el " + DAYS[nd]) + " a las 2 PM" }; }
+  };
+  window.__statusAt = statusAt;
+  const paint = () => { const { d, m } = now(), s = statusAt(d, m), el = $("status");
+    el.classList.toggle("open", s.open); el.querySelector("span").textContent = s.text;
+    document.querySelectorAll(".hrow").forEach(r => r.classList.toggle("today", +r.dataset.d === d)); };
+  paint(); setInterval(paint, 60000);
+
+  const dlg = $("zoom");
+  document.querySelectorAll("[data-zoom]").forEach(b => b.onclick = () => { $("zoomImg").src = b.dataset.zoom; $("zoomImg").alt = b.querySelector("img").alt; dlg.showModal(); });
+  dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+
+  const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; e.target.classList.add("in"); io.unobserve(e.target); }), { rootMargin: "0px 0px -8% 0px" }) : null;
+  document.querySelectorAll(".rvl").forEach(el => io ? io.observe(el) : el.classList.add("in"));
+  setTimeout(() => document.querySelectorAll(".rvl").forEach(el => el.classList.add("in")), 4000);
+})();
+</script>
+</body>
+</html>
