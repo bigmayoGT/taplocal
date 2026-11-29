@@ -57,12 +57,6 @@ h1{font-size:clamp(3rem,13vw,4.65rem);line-height:.93;margin:10px 0 0}
 #stage{height:clamp(222px,61vw,325px);position:relative;overflow:hidden;isolation:isolate;touch-action:pan-y pinch-zoom;user-select:none;cursor:grab}
 #stage:active{cursor:grabbing}
 .ghost{position:absolute;inset:-.14em 0 auto;text-align:center;color:transparent;-webkit-text-stroke:1.1px #985b69;font:400 clamp(5.2rem,23vw,8rem)/1 var(--serif);letter-spacing:-.06em;text-transform:uppercase}
-.slide{width:45%;height:81%;position:absolute;bottom:6%;left:50%;padding:4px;background:#fffaf7;border-radius:46% 46% 9px 9px;overflow:hidden;box-shadow:0 8px 15px #4f26212c;transform-origin:center 85%;transition:transform .46s cubic-bezier(.2,.75,.2,1),opacity .36s;pointer-events:none}
-.slide img{height:100%;object-fit:cover;border-radius:inherit}
-.slide[data-pos="0"]{z-index:3;transform:translateX(-50%)}
-.slide[data-pos="-1"]{transform:translateX(-135%) rotate(-13deg) scale(.8)}
-.slide[data-pos="1"]{transform:translateX(35%) rotate(13deg) scale(.8)}
-.slide[data-pos="-2"],.slide[data-pos="2"]{opacity:0;transform:translateX(-50%) scale(.65);z-index:-1}
 .caption,.section{padding-inline:clamp(18px,5.5vw,32px)}
 .caption{position:relative;padding-top:8px;padding-bottom:12px}
 .ctrl{float:right;display:flex;align-items:center;gap:0;margin-left:4px}
@@ -85,17 +79,10 @@ details button{min-height:44px;width:100%;text-align:left;border-top:1px solid v
 .tabs{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:16px}
 .tabs button{min-height:44px;border-radius:999px;padding:6px 12px;border:1px solid var(--line);font-size:.875rem;background:white;transition:background .18s}
 .tabs [aria-selected=true]{background:var(--ink);color:white;border-color:var(--ink)}
-.board{background:white;border:1px solid var(--line);overflow:hidden;border-radius:18px}
-.board>img{aspect-ratio:2.1;object-fit:cover;object-position:center 45%}
-.board>div{padding:20px}
-.board h3{font-size:2.1rem;margin-bottom:8px}
-.board li{border-bottom:1px solid var(--line);padding:9px 0}.board li:last-child{border-bottom:0}
 small{font:600 .875rem/1.4 var(--body);display:block;color:var(--muted)}
 .fullmenu,.igcard{display:flex;align-items:center;gap:16px;text-align:left;width:100%;padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:#fff;margin-top:14px}
 .fullmenu img{width:44px;height:62px;object-fit:cover;border-radius:3px}.fullmenu span,.igcard{font:400 1.45rem var(--serif)}.fullmenu b{margin-left:auto}
 .reviews{background:var(--ink);color:var(--paper)}.reviews .kicker,.reviews h2 em{color:var(--pink)}
-figure{position:relative}figure img{aspect-ratio:1.35;object-fit:cover;border-radius:70px 10px 10px 10px}
-figcaption{position:relative;width:fit-content;margin:-16px 9px 0 auto;transform:rotate(-3deg);padding:4px 12px;background:var(--pink);color:var(--ink);font:600 1.35rem var(--hand)}
 .score{display:flex;align-items:center;gap:16px;margin-top:16px}.score strong{font:400 4.2rem var(--serif)}.score div{font-size:.875rem}.score span{color:var(--pink);letter-spacing:.14em}
 blockquote{border-top:1px solid #795b50;padding:14px 0;font:400 1.23rem/1.35 var(--serif)}.reviews .button{margin-top:6px}
 .map{position:relative;height:160px;background:var(--pink);overflow:hidden;border-radius:16px}.m{width:100%;height:100%}.pin{position:absolute;width:42px;top:45%;left:42%;transform:translate(-50%,-70%)}
@@ -119,6 +106,59 @@ dialog{border:0;padding:0;color:var(--ink)}dialog::backdrop{background:#392019ca
 #zoom{width:min(94vw,650px);max-height:92dvh;border-radius:16px;background:var(--paper)}
 .zoomtools{display:flex;justify-content:space-between;align-items:center;padding:6px 10px}.viewport{max-height:calc(90dvh - 60px);overflow:auto;overscroll-behavior:contain;touch-action:pan-x pan-y pinch-zoom}.viewport img{width:100%;height:auto}.viewport.enlarged img{width:200%;max-width:none}
 .reveal{animation:appear .48s ease-out both}@keyframes appear{from{opacity:.3;transform:translateY(10px)}}
+:root{--radius:16px;--dock-height:64px}
+html{scroll-padding-bottom:calc(var(--dock-height) + 16px + env(safe-area-inset-bottom))}
+body:has(dialog[open]){overflow:hidden}
+header{height:64px}
+#hero{--glow:#edd0ad;background:linear-gradient(180deg,#fff8f4,var(--paper))}
+.mast{padding:0;text-align:center}
+.address{font-size:.875rem}
+#stage{height:clamp(272px,76vw,385px);background:radial-gradient(ellipse at 50% 55%,var(--glow) 0%,transparent 70%);perspective:1000px}
+.ghost{inset:12% auto auto 50%;transform:translateX(-50%);font-size:clamp(4.8rem,19vw,6.8rem);letter-spacing:-.065em;text-transform:none;white-space:nowrap;-webkit-text-stroke:1px #95645c}
+.slide{position:absolute;left:50%;bottom:3%;width:62%;height:88%;pointer-events:none;opacity:0;transform:translateX(-50%) scale(.62);transition:transform .6s cubic-bezier(.2,.76,.18,1),opacity .6s}
+.slide img{height:100%;object-fit:contain}
+.slide[data-pos="0"]{z-index:3;opacity:1;transform:translateX(-50%)}
+.slide[data-pos="0"] img{animation:floatCup 4s ease-in-out infinite}
+@keyframes floatCup{50%{transform:translateY(-5px)}}
+.slide[data-pos="-1"],.slide[data-pos="1"]{opacity:.58;z-index:1}
+.slide[data-pos="-1"]{transform:translateX(-125%) rotate(-8deg) scale(.76)}
+.slide[data-pos="1"]{transform:translateX(25%) rotate(8deg) scale(.76)}
+.caption,.section{padding-inline:clamp(16px,5vw,32px)}
+.caption{padding-block:0 16px}
+.heroMeta{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.heroMeta .ctrl{float:none}
+.caption h1{font-size:clamp(2.45rem,10vw,3.55rem);letter-spacing:-.055em;margin:0;line-height:1.05}
+#desc{min-height:0;padding:8px 0 0;color:var(--muted)}
+.section{padding-block:40px}
+.tabs{gap:4px;margin:16px 0}
+.board:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.board[hidden]{display:none}
+.item{background:#fffcfa;border:1px solid #e4cdc4;border-radius:var(--radius);padding:8px 12px 12px;text-align:left;position:relative;display:flex;flex-direction:column;align-items:stretch;transition:background .2s}
+.item:hover{background:#fff}
+.thumb{height:104px;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 65%,#f9e2da,transparent 66%)}
+.thumb img{width:100%;height:100%;min-height:0;object-fit:contain}
+.itemcopy{display:block;padding-right:16px}.itemcopy b{font:400 1.18rem/1.15 var(--serif)}.itemcopy small{margin-top:4px;font-size:.875rem}
+.plus{position:absolute;bottom:10px;right:8px;color:var(--wine)}
+.menunote{margin:16px 0;color:var(--muted)}
+.group{height:184px;display:flex;align-items:end;justify-content:center;isolation:isolate;background:radial-gradient(ellipse at 50% 95%,#bc896c55,transparent 72%);overflow:hidden}
+.group img{width:34%;height:85%;object-fit:contain}
+.group img:nth-child(2){height:98%;margin-inline:-6%;z-index:1}
+blockquote{padding:16px;margin:8px 0;background:#50362b;border:1px solid #715347;border-radius:var(--radius);font-size:1.15rem}
+.fullmenu,.igcard,.map{border-radius:var(--radius)}
+.round{width:44px;height:44px;flex:none;display:grid;place-items:center;border:1px solid #d9bdb6;color:var(--ink);background:#fffcfa;border-radius:50%;font-size:1.5rem}
+.round:disabled{opacity:.4}
+#drinkSheet{width:min(100%,560px);max-width:100%;max-height:90dvh;overscroll-behavior:contain;margin:auto auto 0;border-radius:24px 24px 0 0;background:var(--paper);box-shadow:0 -16px 80px #39201926}
+#drinkSheet[open]{animation:sheetIn .3s ease-out}
+@keyframes sheetIn{from{opacity:.4;transform:translateY(40px)}}
+.sheetContent{padding:8px 24px calc(24px + env(safe-area-inset-bottom))}
+.sheetTop{position:relative;display:flex;align-items:center;justify-content:end}
+.handle{position:absolute;left:50%;top:4px;transform:translateX(-50%);width:40px;height:4px;border-radius:8px;background:#b79a90}
+.sheetArt{display:flex;align-items:center;justify-content:space-between;background:radial-gradient(ellipse closest-side,#f5d5c3,transparent)}
+.sheetArt img{min-width:0;width:64%;height:clamp(160px,34dvh,320px);object-fit:contain}
+#sheetName{margin:8px 0;font-size:clamp(2.3rem,9vw,3rem)}
+.handNote{font:600 1.5rem var(--hand);color:var(--wine);border-top:1px solid var(--line);padding-top:16px;margin-top:16px}
+footer{padding-bottom:calc(var(--dock-height) + 32px + env(safe-area-inset-bottom))}
+
 @media(max-width:355px){header{flex-wrap:wrap;height:auto}.caption .ctrl{float:none;justify-content:flex-end}.actions{grid-template-columns:1fr}.brand .i{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -143,57 +183,66 @@ dialog{border:0;padding:0;color:var(--ink)}dialog::backdrop{background:#392019ca
 <div class="page" id="inicio"><header><a href="#inicio" class="brand" aria-label="Bendito Café, inicio"><svg class="i" aria-hidden="true"><use href="#i-cup"/></svg>BenditoCafé</a>
 <nav aria-label="Secciones"><a href="#menu">Menú</a><a href="#visita">Visita</a></nav><a class="button mini" data-go="directions" href="https://www.google.com/maps/search/?api=1&amp;query=Bendito+Caf%C3%A9+3827+N+59th+Ave+Phoenix+AZ&amp;query_place_id=ChIJPwTT_yIVK4cRTD8xunErX74"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>Llegar</a></header>
 <main><section id="hero" aria-label="Bebidas de Bendito Café">
-<div class="mast"><p class="kicker"><span class="rule"></span> Café · Matcha · Frappes</p>
-<h1>Buen café,<br><em>mejores días ♡</em></h1>
-<a href="#visita" class="address"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>3827 N 59th Ave · Phoenix, AZ</a></div>
-<div id="stage" aria-label="Carrusel de bebidas"><div class="ghost" aria-hidden="true">Latte</div>
-<div class="slide" data-pos="0" aria-hidden="false"><img src="img/d-hero.webp" alt="Latte frío de Bendito Café" width="640" height="800" fetchpriority=high></div>
-<div class="slide" data-pos="1" aria-hidden="true"><img src="img/d-matcha.webp" alt="Matcha de Bendito Café" width="640" height="800" loading=lazy></div>
-<div class="slide" data-pos="2" aria-hidden="true"><img src="img/d-frappe.webp" alt="Frappes de Bendito Café" width="640" height="800" loading=lazy></div>
-<div class="slide" data-pos="-2" aria-hidden="true"><img src="img/d-fresas.webp" alt="Fresas con crema de Bendito Café" width="640" height="800" loading=lazy></div>
-<div class="slide" data-pos="-1" aria-hidden="true"><img src="img/d-caliente.webp" alt="Cafecito caliente de Bendito Café" width="640" height="800" loading=lazy></div>
-</div>
-<div class="caption"><div class="ctrl"><button id="prev" aria-label="Bebida anterior"><svg class="i" aria-hidden="true"><use href="#i-l"/></svg></button><span id="count">01 — 05</span><button id="next" aria-label="Bebida siguiente"><svg class="i" aria-hidden="true"><use href="#i-r"/></svg></button></div>
-<div aria-live="polite"><h2 id="name">Latte frío</h2><p id="desc">Café sobre hielo, del clásico de vainilla al latte de pistache.</p></div>
+<div class="mast"><a href="#visita" class="address"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>3827 N 59th Ave · Phoenix, AZ</a></div>
+<div id="stage" aria-label="Carrusel de bebidas"><div class="ghost" aria-hidden="true">Caramelo</div>
+<div class="slide" data-pos="0" aria-hidden="false" data-name="Caramel macchiato" data-ghost="Caramelo" data-color="#edd0ad" data-category="0" data-description="Espresso, leche y caramelo sobre hielo."><img src="img/drinks/latte-caramel-macchiato.webp" alt="Caramel macchiato de Bendito Café" width="900" height="1125" fetchpriority="high"></div>
+<div class="slide" data-pos="1" aria-hidden="true" data-name="Bendito matcha coco" data-ghost="Matcha" data-color="#d2dfad" data-category="1" data-description="Matcha con espuma fría de coco."><img src="img/drinks/matcha-coco.webp" alt="Bendito matcha coco de Bendito Café" width="900" height="1125" loading="lazy"></div>
+<div class="slide" data-pos="2" aria-hidden="true" data-name="Oreo frappé" data-ghost="Oreo" data-color="#d8c4bc" data-category="2" data-description="Galleta de chocolate y crema batida."><img src="img/drinks/frappe-oreo.webp" alt="Oreo frappé de Bendito Café" width="900" height="1125" loading="lazy"></div>
+<div class="slide" data-pos="-3" aria-hidden="true" data-name="Fresas con crema" data-ghost="Fresas" data-color="#f9c8d1" data-category="3" data-description="Fresas y crema, un antojo de cuchara."><img src="img/drinks/fresas-con-crema.webp" alt="Fresas con crema de Bendito Café" width="900" height="1125" loading="lazy"></div>
+<div class="slide" data-pos="-2" aria-hidden="true" data-name="Strawberry matcha" data-ghost="Strawberry" data-color="#e7cfd6" data-category="1" data-description="Matcha con espuma fría de fresa."><img src="img/drinks/matcha-strawberry.webp" alt="Strawberry matcha de Bendito Café" width="900" height="1125" loading="lazy"></div>
+<div class="slide" data-pos="-1" aria-hidden="true" data-name="Capuchino" data-ghost="Capuchino" data-color="#ecd7bf" data-category="4" data-description="Espresso con leche y espuma."><img src="img/drinks/cafe-caliente-capuchino.webp" alt="Capuchino de Bendito Café" width="900" height="1125" loading="lazy"></div></div>
+<div class="caption"><div class="heroMeta"><p class="kicker" id="category">Latte frío</p><div class="ctrl"><button aria-label="Bebida anterior" id="prev"><svg aria-hidden="true" class="i"><use href="#i-l"></use></svg></button><span id="count">01 — 06</span><button aria-label="Bebida siguiente" id="next"><svg aria-hidden="true" class="i"><use href="#i-r"></use></svg></button></div></div>
+<div aria-live="polite"><h1 id="name">Caramel macchiato</h1><p id="desc">Espresso, leche y caramelo sobre hielo.</p></div>
 <a id="status" href="#horario"><i></i><span>Horario temporal · 2–8 PM</span></a>
 <div class="actions"><a href="#menu" id="heroMenu" class="button"><svg class="i" aria-hidden="true"><use href="#i-cup"/></svg>Ver menú</a><a class="button light" data-go="directions" href="https://www.google.com/maps/search/?api=1&amp;query=Bendito+Caf%C3%A9+3827+N+59th+Ave+Phoenix+AZ&amp;query_place_id=ChIJPwTT_yIVK4cRTD8xunErX74"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>Cómo llegar</a></div>
-<details id="selection"><summary>Explorar las 5 categorías</summary><ul><li><button data-pick="0" aria-current="true">Latte frío</button></li><li><button data-pick="1" aria-current="false">Matcha</button></li><li><button data-pick="2" aria-current="false">Frappes</button></li><li><button data-pick="3" aria-current="false">Fresas con crema</button></li><li><button data-pick="4" aria-current="false">Cafecito caliente</button></li></ul></details></div></section><div class="marquee" aria-hidden="true"><div><span>Latte frío &nbsp;✧&nbsp; Matcha &nbsp;✧&nbsp; Frappes &nbsp;✧&nbsp; Fresas con crema &nbsp;✧&nbsp; Cafecito caliente &nbsp;✧&nbsp; </span><span>Latte frío &nbsp;✧&nbsp; Matcha &nbsp;✧&nbsp; Frappes &nbsp;✧&nbsp; Fresas con crema &nbsp;✧&nbsp; Cafecito caliente &nbsp;✧&nbsp; </span></div></div><section id="menu" class="section"><p class="kicker">El menú</p><h2>Café que <em>te acompaña</em></h2><div class="tabs" role="tablist" aria-label="Categorías del menú"><button role="tab" id="tab0" aria-controls="board0" aria-selected="true" tabindex="0">Latte frío</button>
+<details id="selection"><summary>Explorar las 6 bebidas</summary><ul><li><button data-pick="0" aria-current="true">Caramel macchiato</button></li>
+<li><button data-pick="1" aria-current="false">Bendito matcha coco</button></li>
+<li><button data-pick="2" aria-current="false">Oreo frappé</button></li>
+<li><button data-pick="3" aria-current="false">Fresas con crema</button></li>
+<li><button data-pick="4" aria-current="false">Strawberry matcha</button></li>
+<li><button data-pick="5" aria-current="false">Capuchino</button></li></ul></details></div></section><div class="marquee" aria-hidden="true"><div><span>Latte frío &nbsp;✧&nbsp; Matcha &nbsp;✧&nbsp; Frappes &nbsp;✧&nbsp; Fresas con crema &nbsp;✧&nbsp; Cafecito caliente &nbsp;✧&nbsp; </span><span>Latte frío &nbsp;✧&nbsp; Matcha &nbsp;✧&nbsp; Frappes &nbsp;✧&nbsp; Fresas con crema &nbsp;✧&nbsp; Cafecito caliente &nbsp;✧&nbsp; </span></div></div><section id="menu" class="section"><p class="kicker">El menú</p><h2>Café que <em>te acompaña</em></h2><div class="tabs" role="tablist" aria-label="Categorías del menú"><button role="tab" id="tab0" aria-controls="board0" aria-selected="true" tabindex="0">Latte frío</button>
 <button role="tab" id="tab1" aria-controls="board1" aria-selected="false" tabindex="-1">Matcha</button>
 <button role="tab" id="tab2" aria-controls="board2" aria-selected="false" tabindex="-1">Frappes</button>
 <button role="tab" id="tab3" aria-controls="board3" aria-selected="false" tabindex="-1">Fresas con crema</button>
 <button role="tab" id="tab4" aria-controls="board4" aria-selected="false" tabindex="-1">Cafecito caliente</button>
-</div><article class="board" id="board0" role="tabpanel" aria-labelledby="tab0" ><img src="img/d-latte.webp" alt="Latte frío de Bendito Café" width="640" height="800" loading=lazy><div><h3>Latte frío</h3><ul><li>Caramel macchiato</li>
-<li>Vainilla</li>
-<li>Mocha</li>
-<li>White mocha</li>
-<li>Pistachio latte</li>
-<li>Chai</li>
-<li>Brown sugar shaken</li>
-<li>Espresso</li>
-</ul></div></article><article class="board" id="board1" role="tabpanel" aria-labelledby="tab1" hidden><img src="img/d-matcha.webp" alt="Matcha de Bendito Café" width="640" height="800" loading=lazy><div><h3>Matcha</h3><ul><li>Bendito matcha coco<small>Espuma fría de coco</small></li>
-<li>Matcha cloud<small>Agua de coco y espuma fría de matcha</small></li>
-<li>Pistachio matcha<small>Espuma fría de pistache</small></li>
-<li>Strawberry matcha<small>Espuma fría de fresa</small></li>
-<li>Mango matcha<small>Espuma fría de mango</small></li>
-<li>Berries matcha<small>Espuma fría de frutos rojos</small></li>
-</ul></div></article><article class="board" id="board2" role="tabpanel" aria-labelledby="tab2" hidden><img src="img/d-frappe.webp" alt="Frappes de Bendito Café" width="640" height="800" loading=lazy><div><h3>Frappes</h3><ul><li>Mango</li>
-<li>Fresa</li>
-<li>Taro</li>
-<li>Oreo</li>
-<li>Caramelo</li>
-<li>Mocha</li>
-<li>Mazapán</li>
-</ul></div></article><article class="board" id="board3" role="tabpanel" aria-labelledby="tab3" hidden><img src="img/d-fresas.webp" alt="Fresas con crema de Bendito Café" width="640" height="800" loading=lazy><div><h3>Fresas con crema</h3><ul><li>Fresas con crema</li>
-</ul></div></article><article class="board" id="board4" role="tabpanel" aria-labelledby="tab4" hidden><img src="img/d-caliente.webp" alt="Cafecito caliente de Bendito Café" width="640" height="800" loading=lazy><div><h3>Cafecito caliente</h3><ul><li>Americano</li>
-<li>Capuchino</li>
-<li>Chocolate abuelita</li>
-</ul></div></article><button class="fullmenu" id="viewMenu"><img src="img/menu.webp" alt="Carta ilustrada de Bendito Café" width="640" height="960" loading=lazy><span>Menú completo<small>Toca para ampliar</small></span><b aria-hidden="true">＋</b></button></section>
+</div><div class="board" id="board0" role="tabpanel" aria-labelledby="tab0">
+<button class="item" aria-haspopup="dialog" data-description="Espresso, leche y caramelo sobre hielo."><span class="thumb"><img src="img/drinks/latte-caramel-macchiato.webp" alt="Caramel macchiato de Bendito Café" width="900" height="1125" loading="lazy"></span><span class="itemcopy"><b>Caramel macchiato</b></span><span class="plus" aria-hidden="true">＋</span></button>
+<button class="item" aria-haspopup="dialog" data-description="Latte frío con vainilla."><span class="thumb"><img src="img/drinks/latte-vainilla.webp" alt="Latte de vainilla de Bendito Café" width="900" height="1125" loading="lazy"></span><span class="itemcopy"><b>Vainilla</b></span><span class="plus" aria-hidden="true">＋</span></button>
+<button class="item" aria-haspopup="dialog" data-description="Café con chocolate sobre hielo."><span class="thumb"><img src="img/drinks/latte-mocha.webp" alt="Latte mocha de Bendito Café" width="900" height="1125" loading="lazy"></span><span class="itemcopy"><b>Mocha</b></span><span class="plus" aria-hidden="true">＋</span></button>
+<button class="item" aria-haspopup="dialog" data-description=""><span class="thumb"><img src="img/drinks/latte-vainilla.webp" alt="Latte de vainilla de Bendito Café" width="900" height="1125" loading="lazy"></span><span class="itemcopy"><b>White mocha</b></span><span class="plus" aria-hidden="true">＋</span></button>
+<button class="item" aria-haspopup="dialog" data-description="Latte con espuma fría de pistache."><span class="thumb"><img src="img/drinks/latte-pistachio.webp" alt="Pistachio latte de Bendito Café" width="900" height="1125" loading="lazy"></span><span class="itemcopy"><b>Pistachio latte</b></span><span class="plus" aria-hidden="true">＋</span></button>
+<button class="item" aria-haspopup="dialog" data-description=""><span class="thumb"><img src="img/drinks/latte-vainilla.webp" alt="Latte de vainilla de Bendito Café" width="900" height="1125" loading="lazy"></span><span class="itemcopy"><b>Chai</b></span><span class="plus" aria-hidden="true">＋</span></button>
+<button class="item" aria-haspopup="dialog" data-description="Espresso agitado con azúcar morena y hielo."><span class="thumb"><img src="img/drinks/latte-brown-sugar.webp" alt="Brown sugar shaken de Bendito Café" width="900" height="1125" loading="lazy"></span><span class="itemcopy"><b>Brown sugar shaken</b></span><span class="plus" aria-hidden="true">＋</span></button>
+<button class="item" aria-haspopup="dialog" data-description=""><span class="thumb"><img src="img/drinks/latte-mocha.webp" alt="Latte mocha de Bendito Café" width="900" height="1125" loading="lazy"></span><span class="itemcopy"><b>Espresso</b></span><span class="plus" aria-hidden="true">＋</span></button></div>
+<div class="board" id="board1" role="tabpanel" aria-labelledby="tab1" hidden>
+<button class="item" aria-haspopup="dialog" data-description="Espuma fría de coco"><span class="thumb"><img src="img/drinks/matcha-coco.webp" alt="Bendito matcha coco de Bendito Café" width="900" height="1125" loading="lazy"></span><span class="itemcopy"><b>Bendito matcha coco</b><small>Espuma fría de coco</small></span><span class="plus" aria-hidden="true">＋</span></button>
+<button class="item" aria-haspopup="dialog" data-description="Agua de coco y espuma fría de matcha"><span class="thumb"><img src="img/drinks/matcha-coco.webp" alt="Bendito matcha coco de Bendito Café" width="900" height="1125" loading="lazy"></span><span class="itemcopy"><b>Matcha cloud</b><small>Agua de coco y espuma fría de matcha</small></span><span class="plus" aria-hidden="true">＋</span></button>
+<button class="item" aria-haspopup="dialog" data-description="Espuma fría de pistache"><span class="thumb"><img src="img/drinks/matcha-coco.webp" alt="Bendito matcha coco de Bendito Café" width="900" height="1125" loading="lazy"></span><span class="itemcopy"><b>Pistachio matcha</b><small>Espuma fría de pistache</small></span><span class="plus" aria-hidden="true">＋</span></button>
+<button class="item" aria-haspopup="dialog" data-description="Espuma fría de fresa"><span class="thumb"><img src="img/drinks/matcha-strawberry.webp" alt="Strawberry matcha de Bendito Café" width="900" height="1125" loading="lazy"></span><span class="itemcopy"><b>Strawberry matcha</b><small>Espuma fría de fresa</small></span><span class="plus" aria-hidden="true">＋</span></button>
+<button class="item" aria-haspopup="dialog" data-description="Espuma fría de mango"><span class="thumb"><img src="img/drinks/matcha-mango.webp" alt="Mango matcha de Bendito Café" width="900" height="1125" loading="lazy"></span><span class="itemcopy"><b>Mango matcha</b><small>Espuma fría de mango</small></span><span class="plus" aria-hidden="true">＋</span></button>
+<button class="item" aria-haspopup="dialog" data-description="Espuma fría de frutos rojos"><span class="thumb"><img src="img/drinks/matcha-strawberry.webp" alt="Strawberry matcha de Bendito Café" width="900" height="1125" loading="lazy"></span><span class="itemcopy"><b>Berries matcha</b><small>Espuma fría de frutos rojos</small></span><span class="plus" aria-hidden="true">＋</span></button></div>
+<div class="board" id="board2" role="tabpanel" aria-labelledby="tab2" hidden>
+<button class="item" aria-haspopup="dialog" data-description=""><span class="thumb"><img src="img/drinks/frappe-caramelo.webp" alt="Frappé de caramelo de Bendito Café" width="900" height="1125" loading="lazy"></span><span class="itemcopy"><b>Mango</b></span><span class="plus" aria-hidden="true">＋</span></button>
+<button class="item" aria-haspopup="dialog" data-description=""><span class="thumb"><img src="img/drinks/frappe-caramelo.webp" alt="Frappé de caramelo de Bendito Café" width="900" height="1125" loading="lazy"></span><span class="itemcopy"><b>Fresa</b></span><span class="plus" aria-hidden="true">＋</span></button>
+<button class="item" aria-haspopup="dialog" data-description="Taro y crema batida."><span class="thumb"><img src="img/drinks/frappe-taro.webp" alt="Frappé de taro de Bendito Café" width="900" height="1125" loading="lazy"></span><span class="itemcopy"><b>Taro</b></span><span class="plus" aria-hidden="true">＋</span></button>
+<button class="item" aria-haspopup="dialog" data-description="Galleta de chocolate y crema batida."><span class="thumb"><img src="img/drinks/frappe-oreo.webp" alt="Oreo frappé de Bendito Café" width="900" height="1125" loading="lazy"></span><span class="itemcopy"><b>Oreo</b></span><span class="plus" aria-hidden="true">＋</span></button>
+<button class="item" aria-haspopup="dialog" data-description="Frappé con crema batida y caramelo."><span class="thumb"><img src="img/drinks/frappe-caramelo.webp" alt="Frappé de caramelo de Bendito Café" width="900" height="1125" loading="lazy"></span><span class="itemcopy"><b>Caramelo</b></span><span class="plus" aria-hidden="true">＋</span></button>
+<button class="item" aria-haspopup="dialog" data-description=""><span class="thumb"><img src="img/drinks/frappe-oreo.webp" alt="Oreo frappé de Bendito Café" width="900" height="1125" loading="lazy"></span><span class="itemcopy"><b>Mocha</b></span><span class="plus" aria-hidden="true">＋</span></button>
+<button class="item" aria-haspopup="dialog" data-description=""><span class="thumb"><img src="img/drinks/frappe-caramelo.webp" alt="Frappé de caramelo de Bendito Café" width="900" height="1125" loading="lazy"></span><span class="itemcopy"><b>Mazapán</b></span><span class="plus" aria-hidden="true">＋</span></button></div>
+<div class="board" id="board3" role="tabpanel" aria-labelledby="tab3" hidden>
+<button class="item" aria-haspopup="dialog" data-description="Fresas y crema, un antojo de cuchara."><span class="thumb"><img src="img/drinks/fresas-con-crema.webp" alt="Fresas con crema de Bendito Café" width="900" height="1125" loading="lazy"></span><span class="itemcopy"><b>Fresas con crema</b></span><span class="plus" aria-hidden="true">＋</span></button></div>
+<div class="board" id="board4" role="tabpanel" aria-labelledby="tab4" hidden>
+<button class="item" aria-haspopup="dialog" data-description=""><span class="thumb"><img src="img/drinks/cafe-caliente-capuchino.webp" alt="Capuchino de Bendito Café" width="900" height="1125" loading="lazy"></span><span class="itemcopy"><b>Americano</b></span><span class="plus" aria-hidden="true">＋</span></button>
+<button class="item" aria-haspopup="dialog" data-description="Espresso con leche y espuma."><span class="thumb"><img src="img/drinks/cafe-caliente-capuchino.webp" alt="Capuchino de Bendito Café" width="900" height="1125" loading="lazy"></span><span class="itemcopy"><b>Capuchino</b></span><span class="plus" aria-hidden="true">＋</span></button>
+<button class="item" aria-haspopup="dialog" data-description=""><span class="thumb"><img src="img/drinks/cafe-caliente-capuchino.webp" alt="Capuchino de Bendito Café" width="900" height="1125" loading="lazy"></span><span class="itemcopy"><b>Chocolate abuelita</b></span><span class="plus" aria-hidden="true">＋</span></button></div>
+<p class="menunote">Pregunta por leche alternativa y sabores de cold foam.</p>
+<button class="fullmenu" id="viewMenu"><img src="img/menu.webp" alt="Carta ilustrada de Bendito Café" width="640" height="960" loading=lazy><span>Menú completo<small>Toca para ampliar</small></span><b aria-hidden="true">＋</b></button></section>
 <section class="section reviews" id="clientes"><p class="kicker">Reseñas de Google</p><h2>En la <em>ventanita</em></h2>
-<figure><img src="img/trailer.webp" alt="Un latte frente al tráiler rosa de Bendito Café" width="720" height="720" loading=lazy><figcaption>Buen café, mejores días ♡</figcaption></figure>
+<figure class="group"><img src="img/drinks/matcha-coco.webp" alt="Bendito matcha coco de Bendito Café" width="900" height="1125" loading="lazy"><img src="img/drinks/latte-caramel-macchiato.webp" alt="Caramel macchiato de Bendito Café" width="900" height="1125" loading="lazy"><img src="img/drinks/frappe-oreo.webp" alt="Oreo frappé de Bendito Café" width="900" height="1125" loading="lazy"></figure>
 <div class="score"><strong>5.0</strong><div><span aria-label="5 estrellas">★★★★★</span><br>13 reseñas en Google</div></div><blockquote lang="en">“Such great customer service 🩷 will definitely come back! And it's so cute”</blockquote>
 <blockquote lang="en">“The lady is always so sweet when taking the order”</blockquote>
 <blockquote lang="en">“The coffee was strong which was a plus for me… vanilla with a pistachio cold foam, also tasty!”</blockquote>
-<blockquote lang="en">“She also has alternative milk options available.”</blockquote>
+
 <a class="button blush" data-go="review" href="https://search.google.com/local/writereview?placeid=ChIJPwTT_yIVK4cRTD8xunErX74"><svg class="i" aria-hidden="true"><use href="#i-star"/></svg>Deja tu reseña</a></section><section class="section" id="visita"><p class="kicker">Phoenix, Arizona</p><h2>El tráiler <em>rosa</em></h2>
 <div class="map" aria-hidden="true"><svg class="m" viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice">
         <defs><pattern id="g" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0v24" fill="none" stroke="rgba(224,69,123,.07)"/></pattern></defs>
@@ -219,7 +268,13 @@ dialog{border:0;padding:0;color:var(--ink)}dialog::backdrop{background:#392019ca
 <div class="actions"><a class="button" data-go="message" href="https://ig.me/m/benditocafeusa"><svg class="i" aria-hidden="true"><use href="#i-dm"/></svg>Enviar mensaje</a><a class="button light" data-go="review" href="https://search.google.com/local/writereview?placeid=ChIJPwTT_yIVK4cRTD8xunErX74"><svg class="i" aria-hidden="true"><use href="#i-star"/></svg>Dejar reseña</a></div></section></main>
 <footer><strong>BenditoCafé</strong><em>Buen café, mejores días ♡</em></footer></div>
 <nav class="dock" aria-label="Acciones rápidas"><a class="" data-go="directions" href="https://www.google.com/maps/search/?api=1&amp;query=Bendito+Caf%C3%A9+3827+N+59th+Ave+Phoenix+AZ&amp;query_place_id=ChIJPwTT_yIVK4cRTD8xunErX74"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>Llegar</a><a href="#menu"><svg class="i" aria-hidden="true"><use href="#i-cup"/></svg>Menú</a><a class="" data-go="review" href="https://search.google.com/local/writereview?placeid=ChIJPwTT_yIVK4cRTD8xunErX74"><svg class="i" aria-hidden="true"><use href="#i-star"/></svg>Reseña</a><a class="" data-go="instagram" href="https://www.instagram.com/benditocafeusa/"><svg class="i" aria-hidden="true"><use href="#i-ig"/></svg>Instagram</a></nav>
-<dialog id="zoom" aria-label="Menú completo"><div class="zoomtools"><button id="scale" aria-pressed="false">Ampliar</button><form method="dialog"><button>Cerrar</button></form></div><div class="viewport"><img id="largeMenu" data-src="img/menu-big.webp" alt="Carta completa de Bendito Café" width="1024" height="1536"></div></dialog>
+<dialog id="drinkSheet" aria-labelledby="sheetName"><div class="sheetContent">
+<div class="sheetTop"><span class="handle" aria-hidden="true"></span><button class="round" id="sheetClose" aria-label="Cerrar">×</button></div>
+<div class="sheetArt"><button class="round" id="sheetPrev" aria-label="Producto anterior"><svg class="i" aria-hidden="true"><use href="#i-l"/></svg></button>
+<img id="sheetPhoto" width="900" height="1125" alt="" loading="lazy"><button class="round" id="sheetNext" aria-label="Producto siguiente"><svg class="i" aria-hidden="true"><use href="#i-r"/></svg></button></div>
+<div aria-live="polite"><p class="kicker" id="sheetCategory"></p><h2 id="sheetName"></h2><p id="sheetDescription"></p></div>
+<p class="handNote">Pregúntalo en la ventanita ♡</p></div></dialog>
+<dialog id="zoom" aria-label="Menú completo"><div class="zoomtools"><button id="scale" aria-pressed="false">Ampliar</button><form method="dialog"><button>Cerrar</button></form></div><div class="viewport"><img loading="lazy" id="largeMenu" data-src="img/menu-big.webp" alt="Carta completa de Bendito Café" width="1024" height="1536"></div></dialog>
 <script>
 (() => {
   const LIVE = true;
@@ -244,55 +299,24 @@ dialog{border:0;padding:0;color:var(--ink)}dialog::backdrop{background:#392019ca
   }
   motion.addEventListener("change", () => { if (motion.matches && splash.open) splash.close(); });
 
-  const drinks = [
-  {
-    "name": "Latte frío",
-    "ghost": "Latte",
-    "description": "Café sobre hielo, del clásico de vainilla al latte de pistache.",
-    "color": "#efbfae"
-  },
-  {
-    "name": "Matcha",
-    "ghost": "Matcha",
-    "description": "Matcha con espuma fría de coco, pistache o fruta.",
-    "color": "#c8d7a5"
-  },
-  {
-    "name": "Frappes",
-    "ghost": "Frappes",
-    "description": "De mango, taro o mazapán. Siete sabores para elegir.",
-    "color": "#f1cca3"
-  },
-  {
-    "name": "Fresas con crema",
-    "ghost": "Fresas",
-    "description": "Fresas y crema, un antojo de cuchara.",
-    "color": "#f5b6c8"
-  },
-  {
-    "name": "Cafecito caliente",
-    "ghost": "Cafecito",
-    "description": "Americano, capuchino o chocolate abuelita para acompañar la tarde.",
-    "color": "#d6b8a4"
-  }
-];
   const slides = all(".slide");
   const choices = all("[data-pick]");
   let current = 0;
   function show(index) {
-    const n = drinks.length;
+    const n = slides.length;
     current = (index + n) % n;
-    const drink = drinks[current];
+    const drink = slides[current].dataset;
     slides.forEach((slide, i) => {
-      slide.dataset.pos = (i - current + n + 2) % n - 2;
+      slide.dataset.pos = (i - current + n + 3) % n - 3;
       slide.setAttribute("aria-hidden", i !== current);
       choices[i].setAttribute("aria-current", i === current);
     });
     $("hero").style.setProperty("--glow", drink.color);
     document.querySelector(".ghost").textContent = drink.ghost;
     $("name").textContent = drink.name;
+    $("category").textContent = tabs[Number(drink.category)].textContent;
     $("desc").textContent = drink.description;
-    $("count").textContent = "0" + (current + 1) + " — 05";
+    $("count").textContent = "0" + (current + 1) + " — 06";
   }
   $("prev").onclick = () => show(current - 1);
   $("next").onclick = () => show(current + 1);
@@ -338,7 +362,46 @@ dialog{border:0;padding:0;color:var(--ink)}dialog::backdrop{background:#392019ca
       tabs[keys[event.key]].focus();
     };
   });
-  $("heroMenu").onclick = () => select(current);
+  $("heroMenu").onclick = () => select(Number(slides[current].dataset.category));
+
+  const sheet = $("drinkSheet");
+  let siblings = [];
+  let selected = 0;
+  function displayItem(index) {
+    selected = (index + siblings.length) % siblings.length;
+    const item = siblings[selected];
+    const picture = item.querySelector("img");
+    $("sheetPhoto").src = picture.getAttribute("src");
+    $("sheetPhoto").alt = picture.alt;
+    $("sheetName").textContent = item.querySelector("b").textContent;
+    $("sheetCategory").textContent = $(item.parentElement.getAttribute("aria-labelledby")).textContent;
+    $("sheetDescription").textContent = item.dataset.description;
+    $("sheetDescription").hidden = !item.dataset.description;
+    for (const id of ["sheetNext","sheetPrev"]) $(id).disabled = siblings.length === 1;
+  }
+  for (const board of all(".board")) board.addEventListener("click", event => {
+    const item = event.target.closest(".item");
+    if (!item) return;
+    siblings = Array.from(board.querySelectorAll(".item"));
+    displayItem(siblings.indexOf(item));
+    sheet.showModal();
+  });
+  $("sheetNext").onclick = () => displayItem(selected + 1);
+  $("sheetPrev").onclick = () => displayItem(selected - 1);
+  $("sheetClose").onclick = () => sheet.close();
+  sheet.addEventListener("click", event => { if (event.target === sheet) sheet.close(); });
+  let touchStart = null;
+  sheet.addEventListener("touchstart", event => {
+    touchStart = event.touches.length === 1 && sheet.scrollTop === 0 ? event.touches[0] : null;
+  }, {passive:true});
+  sheet.addEventListener("touchend", event => {
+    if (!touchStart) return;
+    const end = event.changedTouches[0];
+    const down = end.clientY - touchStart.clientY;
+    if (down > 60 && down > Math.abs(end.clientX - touchStart.clientX)) sheet.close();
+    touchStart = null;
+  }, {passive:true});
+  sheet.addEventListener("touchcancel", () => { touchStart = null; });
 
   const zoom = $("zoom");
   const viewport = zoom.querySelector(".viewport");
