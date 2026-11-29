@@ -110,7 +110,8 @@ dialog{border:0;padding:0;color:var(--ink)}dialog::backdrop{background:#392019ca
 html{scroll-padding-bottom:calc(var(--dock-height) + 16px + env(safe-area-inset-bottom))}
 body:has(dialog[open]){overflow:hidden}
 header{height:64px}
-#hero{--glow:#edd0ad;background:linear-gradient(180deg,#fff8f4,var(--paper))}
+@property --glow{syntax:"<color>";inherits:true;initial-value:#edd0ad}
+#hero{transition:--glow .6s ease;--glow:#edd0ad;background:linear-gradient(180deg,#fff8f4,var(--paper))}
 .mast{padding:0;text-align:center}
 .address{font-size:.875rem}
 #stage{height:clamp(272px,76vw,385px);background:radial-gradient(ellipse at 50% 55%,var(--glow) 0%,transparent 70%);perspective:1000px}
@@ -289,12 +290,12 @@ footer{padding-bottom:calc(var(--dock-height) + 32px + env(safe-area-inset-botto
   let seen = false;
   try { seen = sessionStorage.getItem("bendito-intro") === "1"; } catch {}
   if (!seen && !motion.matches && !location.hash) {
+    try { sessionStorage.setItem("bendito-intro", "1"); } catch {}
     splash.showModal();
     const timer = setTimeout(() => splash.close(), 2450);
     $("enter").onclick = () => splash.close();
     splash.addEventListener("close", () => {
       clearTimeout(timer);
-      try { sessionStorage.setItem("bendito-intro", "1"); } catch {}
     }, { once: true });
   }
   motion.addEventListener("change", () => { if (motion.matches && splash.open) splash.close(); });
